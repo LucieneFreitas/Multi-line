@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flex-wrap e Align-content - Exemplo Interativo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Flex-wrap e Align-content - Exemplo Interativo</h1>
+        <p class="subtitle">Controle de layout multi-linha com Flexbox</p>
+        
+        <div class="explanation">
+            <div class="concept">
+                <h3>🔄 Flex-wrap</h3>
+                <p>Controla se os itens devem <strong>quebrar linha</strong> ou não</p>
+                <ul>
+                    <li><strong>nowrap</strong> (padrão): Todos os itens em uma linha</li>
+                    <li><strong>wrap</strong>: Quebra linha quando necessário</li>
+                    <li><strong>wrap-reverse</strong>: Quebra linha na direção inversa</li>
+                </ul>
+            </div>
+            
+            <div class="concept">
+                <h3>📐 Align-content</h3>
+                <p>Alinha <strong>as linhas</strong> no eixo transversal (quando há multi-linha)</p>
+                <ul>
+                    <li>Só funciona quando há <strong>flex-wrap: wrap</strong></li>
+                    <li>Controla o espaço entre as linhas</li>
+                    <li>Não afeta itens em linha única</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <h3>Flex-wrap:</h3>
+                <div class="button-group">
+                    <button id="nowrap" class="wrap-btn active">nowrap</button>
+                    <button id="wrap" class="wrap-btn">wrap</button>
+                    <button id="wrap-reverse" class="wrap-btn">wrap-reverse</button>
+                </div>
+            </div>
+            
+            <div class="control-group">
+                <h3>Align-content:</h3>
+                <div class="button-group">
+                    <button id="stretch" class="align-btn active">stretch</button>
+                    <button id="flex-start" class="align-btn">flex-start</button>
+                    <button id="flex-end" class="align-btn">flex-end</button>
+                    <button id="center" class="align-btn">center</button>
+                    <button id="space-between" class="align-btn">space-between</button>
+                    <button id="space-around" class="align-btn">space-around</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>Número de Itens:</h3>
+                <div class="slider-container">
+                    <input type="range" id="item-count" min="3" max="15" value="8">
+                    <span id="item-count-value">8 itens</span>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>Largura do Container:</h3>
+                <div class="slider-container">
+                    <input type="range" id="container-width" min="200" max="800" value="500">
+                    <span id="container-width-value">500px</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-area">
+            <div class="demo-container">
+                <div class="flex-container" id="flex-container">
+                    <!-- Itens serão gerados via JavaScript -->
+                </div>
+                <div class="layout-info">
+                    <div class="info-item">
+                        <span class="info-label">Flex-wrap:</span>
+                        <span id="current-wrap" class="info-value">nowrap</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Align-content:</span>
+                        <span id="current-align" class="info-value">stretch</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Linhas:</span>
+                        <span id="line-count" class="info-value">1 linha</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-guides">
+            <div class="guide cross-axis" id="cross-axis-guide">
+                <span>Eixo Transversal</span>
+            </div>
+            <div class="guide main-axis" id="main-axis-guide">
+                <span>Eixo Principal</span>
+            </div>
+        </div>
+
+        <div class="code-display">
+            <h3>🔧 Código CSS Atual</h3>
+            <pre id="code-output"></pre>
+        </div>
+
+        <div class="use-cases">
+            <div class="use-case-grid">
+                <div class="use-case">
+                    <h4>🎯 Quando usar Flex-wrap</h4>
+                    <ul>
+                        <li><strong>nowrap</strong>: Layouts horizontais simples, menus de navegação</li>
+                        <li><strong>wrap</strong>: Galerias responsivas, grids de produtos, cards</li>
+                        <li><strong>wrap-reverse</strong>: Layouts invertidos, quando a ordem visual importa</li>
+                    </ul>
+                </div>
+                <div class="use-case">
+                    <h4>🎯 Quando usar Align-content</h4>
+                    <ul>
+                        <li><strong>stretch</strong>: Preencher todo o espaço vertical disponível</li>
+                        <li><strong>flex-start/center/flex-end</strong>: Alinhamento específico das linhas</li>
+                        <li><strong>space-between/around</strong>: Distribuição uniforme do espaço entre linhas</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="comparison">
+            <h3>📊 Comparação: Single-line vs Multi-line</h3>
+            <div class="comparison-grid">
+                <div class="comparison-item">
+                    <h4>Single-line (nowrap)</h4>
+                    <ul>
+                        <li>✅ <strong>align-items</strong> controla os itens</li>
+                        <li>❌ <strong>align-content</strong> não tem efeito</li>
+                        <li>➡ Itens podem overflow do container</li>
+                    </ul>
+                </div>
+                <div class="comparison-item">
+                    <h4>Multi-line (wrap)</h4>
+                    <ul>
+                        <li>✅ <strong>align-items</strong> controla itens na mesma linha</li>
+                        <li>✅ <strong>align-content</strong> controla o espaço entre linhas</li>
+                        <li>➡ Layout responsivo e organizado</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
